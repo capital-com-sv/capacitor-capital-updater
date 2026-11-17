@@ -1,0 +1,9 @@
+pluginManagement {
+    def conventionBuild = file('../../../../template/capital-android-template/capital-gradle')
+    if (conventionBuild.exists()) { includeBuild(conventionBuild) }
+    repositories {
+        google()
+        gradlePluginPortal()
+    }
+}
+apply from: new File(settingsDir, '../../plugin-standalone.settings.gradle')

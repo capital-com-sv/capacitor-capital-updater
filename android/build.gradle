@@ -1,0 +1,38 @@
+plugins {
+    id 'com.capital.capacitor.gradle.plugin'
+}
+
+android {
+    namespace "ee.forgr.capacitor_updater"
+}
+
+ext {
+    okhttpVersion = project.hasProperty('okHttpVersion') ? rootProject.ext.okHttpVersion : '4.12.0'
+}
+
+dependencies {
+    def work_version = "2.10.5"
+    def lifecycle_version = "2.10.0"
+    implementation "androidx.work:work-runtime:$work_version"
+    implementation "androidx.lifecycle:lifecycle-process:$lifecycle_version"
+    implementation "com.google.android.gms:play-services-tasks:18.4.1"
+    implementation 'io.github.g00fy2:versioncompare:1.5.0'
+    // Play Core library for in-app updates
+    implementation 'com.google.android.play:app-update:2.1.0'
+    implementation 'com.google.android.play:app-update-ktx:2.1.0'
+    implementation 'org.brotli:dec:0.1.2'
+    implementation "com.squareup.okhttp3:okhttp:$okhttpVersion"
+    testImplementation 'org.mockito:mockito-core:5.23.0'
+    testImplementation 'org.json:json:20250517'
+    testImplementation 'org.robolectric:robolectric:4.17'
+}
+
+tasks.withType(Test) {
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+        showStandardStreams = true
+        showCauses = true
+        showStackTraces = true
+    }
+}
