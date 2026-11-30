@@ -126,7 +126,7 @@ public class Logger {
     private let kDefaultTimerLabel = "default"
     private var timers: [String: Date] = [:]
     public var useSyslog = false
-    public var webView: WKWebView?
+    public weak var webView: WKWebView?
 
     public func setWebView(webView: WKWebView) {
         self.webView = webView

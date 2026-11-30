@@ -23,7 +23,8 @@ Every retained upstream file is byte-identical to that tag except:
 | `android/src/main/java/ee/forgr/capacitor_updater/DelayUpdateUtils.java` | Four enum switch labels unqualified; CI's javac rejects `case DelayUntilNext.background:` |
 | `android/gradle/wrapper/gradle-wrapper.properties` | `distributionUrl` set to `gradle-9.7.1-bin.zip` to match every sibling plugin and the app (upstream ships `8.14.5-all`) |
 
-Not carried from the tag: `example-app/`, `scripts/`, `assets/`, `native-contract-tests/`,
+Not carried from the tag: `example-app/`, `scripts/`, `assets/`, `native-contract-tests/README.md`
+(only its `core.json` and `crypto-rsa.json` fixtures are kept, for the native unit tests),
 `bun.lock`, `jsr.json`, `renovate.json`, `eslint.config.js`, `.sonarcloud.properties`,
 `CapgoCapacitorUpdater.podspec` (iOS here uses SPM), `api.md`,
 `android/src/androidTest/java/com/getcapacitor/android/ExampleInstrumentedTest.java`
