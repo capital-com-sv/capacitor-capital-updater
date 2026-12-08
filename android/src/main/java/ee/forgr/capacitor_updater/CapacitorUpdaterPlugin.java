@@ -753,7 +753,7 @@ public class CapacitorUpdaterPlugin extends Plugin {
         DownloadService.setLogger(logger);
         DownloadWorkerManager.setLogger(logger);
 
-        final CapConfig config = CapConfig.loadDefault(this.getActivity());
+        final CapConfig config = this.bridge.getConfig();
         this.implementation.appId = InternalUtils.getPackageName(getContext().getPackageManager(), getContext().getPackageName());
         this.implementation.appId = config.getString("appId", this.implementation.appId);
         this.implementation.appId = this.getConfig().getString("appId", this.implementation.appId);
@@ -4552,7 +4552,7 @@ public class CapacitorUpdaterPlugin extends Plugin {
         if (this.isPreviewSessionStateActive()) {
             return false;
         }
-        final CapConfig config = CapConfig.loadDefault(this.getActivity());
+        final CapConfig config = this.bridge.getConfig();
         String serverUrl = config.getServerUrl();
         if (serverUrl != null && !serverUrl.isEmpty()) {
             // log warning autoupdate disabled when serverUrl is set
@@ -4580,7 +4580,7 @@ public class CapacitorUpdaterPlugin extends Plugin {
     @PluginMethod
     public void isAutoUpdateAvailable(final PluginCall call) {
         try {
-            final CapConfig config = CapConfig.loadDefault(this.getActivity());
+            final CapConfig config = this.bridge.getConfig();
             String serverUrl = config.getServerUrl();
             final JSObject ret = new JSObject();
             ret.put("available", serverUrl == null || serverUrl.isEmpty());
@@ -5259,7 +5259,7 @@ public class CapacitorUpdaterPlugin extends Plugin {
         if (CapacitorUpdaterPlugin.this._isAutoUpdateEnabled() && !this.isDownloadStuckOrTimedOut()) {
             this.backgroundDownload();
         } else {
-            final CapConfig config = CapConfig.loadDefault(this.getActivity());
+            final CapConfig config = this.bridge.getConfig();
             String serverUrl = config.getServerUrl();
             if (serverUrl != null && !serverUrl.isEmpty()) {
                 CapacitorUpdaterPlugin.this.implementation.sendStats("blocked_by_server_url", current.getVersionName());

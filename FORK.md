@@ -9,8 +9,9 @@ This tag already contains the ASA-3257 security fix upstream
 ([PR #917](https://github.com/Cap-go/capacitor-updater/pull/917) — reject updates missing a
 valid `sessionKey` when a `publicKey` is set, `CryptoCipher.isValidSessionKey()`, and a
 mandatory bundle checksum), so the native code needs no security backport and is taken
-verbatim: `CapgoUpdater`, `CapacitorUpdaterPlugin`, `CryptoCipher` and `DownloadService` are
-byte-identical to the tag on both platforms.
+verbatim: `CapgoUpdater`, `CryptoCipher` and `DownloadService` are byte-identical to the tag on
+both platforms, and so is the iOS `CapacitorUpdaterPlugin` (the Android one carries the startup
+change listed below).
 
 Every retained upstream file is byte-identical to that tag except:
 
@@ -21,6 +22,7 @@ Every retained upstream file is byte-identical to that tag except:
 | `android/settings.gradle` | Sibling standalone form; upstream hardcodes `../node_modules/@capacitor/android/capacitor`, which does not resolve under pnpm's hoisted layout |
 | `Package.swift` | SPM package and product renamed to `CapacitorCapitalUpdater` — Capacitor derives the expected product name from the npm package name, so `@capacitor-capital/updater` must expose `CapacitorCapitalUpdater` or `xcodebuild -resolvePackageDependencies` fails. The **target** stays `CapacitorUpdaterPlugin`, which is what preserves the native identity. Also pins `capacitor-swift-pm` to `exact: "8.5.2"` to match sibling plugins and avoid a split SPM resolution |
 | `android/src/main/java/ee/forgr/capacitor_updater/DelayUpdateUtils.java` | Four enum switch labels unqualified; CI's javac rejects `case DelayUntilNext.background:` |
+| `android/src/main/java/ee/forgr/capacitor_updater/CapacitorUpdaterPlugin.java` | Reads the Capacitor config from `bridge.getConfig()` instead of `CapConfig.loadDefault()`, which re-read and re-parsed `capacitor.config.json` from assets on the main thread in `load()` (cold start) and in every `_isAutoUpdateEnabled()` call (each foreground/background transition). |
 | `android/gradle/wrapper/gradle-wrapper.properties` | `distributionUrl` set to `gradle-9.7.1-bin.zip` to match every sibling plugin and the app (upstream ships `8.14.5-all`) |
 
 Not carried from the tag: `example-app/`, `scripts/`, `assets/`, `native-contract-tests/README.md`
